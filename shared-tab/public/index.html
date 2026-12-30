@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101d28">
+<meta name="description" content="A simple shared record of what is owed, what has been paid, and what remains. No account needed.">
+<title>Tabwise — one clear record for both sides</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+:root{color-scheme:dark;--bg:#101d28;--panel:#172b38;--line:#31505d;--text:#f2f8f7;--muted:#9bb0b8;--mint:#75e5c2;--blue:#8ac3f0;--red:#ff9ca5;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#285064 0%,var(--bg) 60%);min-height:100vh;color:var(--text)}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--mint);outline-offset:2px}[hidden]{display:none!important}.wrap{width:min(1040px,calc(100% - 36px));margin:auto}.top{height:72px;border-bottom:1px solid #ffffff18;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:9px;font-weight:850;font-size:21px;letter-spacing:-1px}.mark{height:25px;width:25px;border-radius:8px;background:var(--mint);color:#0f302b;display:grid;place-items:center;font-size:16px;font-weight:900}.tag{font-size:11px;color:var(--muted)}main{padding:64px 0 46px}.hero{display:grid;grid-template-columns:1fr .94fr;gap:64px;align-items:center}.kicker{font-size:10px;letter-spacing:1.8px;color:var(--mint);font-weight:800}.hero h1{font-size:clamp(40px,5vw,61px);line-height:1.07;letter-spacing:-2.8px;margin:19px 0}.hero h1 em{color:var(--mint);font-style:normal}.lede{max-width:460px;font-size:15px;line-height:1.8;color:#b5c7cc}.checks{display:grid;gap:11px;margin:28px 0;color:#dce8e8;font-size:12px}.checks span:before{content:"✓";color:var(--mint);font-weight:900;margin-right:10px}.usecase{border-top:1px solid #ffffff1a;padding-top:16px;color:#8ea5ad;font-size:11px;line-height:1.6;max-width:440px}.card{background:linear-gradient(145deg,#1a3543,#152834);border:1px solid #ffffff20;border-radius:19px;padding:27px;box-shadow:0 24px 70px #0003}.card h2{font-size:24px;letter-spacing:-.8px;margin:8px 0 4px}.sub{font-size:12px;line-height:1.6;color:var(--muted);margin:0 0 20px}.label{display:block;font-size:11px;color:#c8d9db;margin:11px 0 6px;font-weight:650}.optional{font-weight:400;color:#718d98}.field,select{width:100%;border:1px solid #ffffff22;border-radius:9px;background:#0d1a23;color:var(--text);padding:12px;font-size:12px}.field::placeholder{color:#6b8790}.field:focus,select:focus{outline:none;border-color:var(--mint)}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:11px}.moneyfield{display:flex;align-items:center;background:#0d1a23;border:1px solid #ffffff22;border-radius:9px;padding-left:11px;color:var(--mint);font-size:11px;font-weight:800}.moneyfield input{border:0;background:transparent}.moneyfield:focus-within{border-color:var(--mint)}.btn{border:1px solid transparent;border-radius:9px;padding:12px 15px;font-size:11px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:9px;transition:.15s}.btn:hover{transform:translateY(-1px)}.btn:disabled{opacity:.5;cursor:wait;transform:none}.primary{background:var(--mint);color:#0c2b25}.primary:hover{background:#9af4d8}.secondary{background:#75e5c2;color:#0c2b25}.quiet{background:#0e202b;border-color:#ffffff25;color:#d8e5e6}.full{width:100%;margin-top:15px}.footnote{text-align:center;font-size:10px;color:#78919a;margin:11px 0 0}.err{font-size:11px;color:#ffc2c6;background:#5b252c55;border:1px solid #b95a6555;border-radius:8px;padding:10px;margin-top:12px;line-height:1.5}.how{padding:88px 0 45px;text-align:center}.how h2{font-size:28px;letter-spacing:-1px;margin:12px 0 28px}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;text-align:left}.step{border:1px solid #ffffff1b;background:#142a37a6;border-radius:13px;padding:19px}.step b{display:block;color:var(--mint);font-size:10px;letter-spacing:1.2px}.step h3{font-size:14px;margin:10px 0 6px}.step p{font-size:11px;color:var(--muted);line-height:1.6;margin:0}.footer{border-top:1px solid #ffffff1b;padding:22px 0;display:flex;justify-content:space-between;gap:18px;align-items:center;color:#78919a;font-size:10px}.appview{padding-bottom:42px}.headrow{display:flex;justify-content:space-between;align-items:end;gap:18px;margin-bottom:22px}.headrow h1{font-size:clamp(30px,4vw,42px);letter-spacing:-1.8px;margin:9px 0 3px}.headrow p{color:var(--muted);font-size:12px;margin:0}.actions{display:flex;gap:8px}.layout{display:grid;grid-template-columns:1.4fr .75fr;gap:17px;align-items:start}.col{display:grid;gap:17px}.balance{background:radial-gradient(circle at 90% 0,#75e5c21b,transparent 42%),linear-gradient(135deg,#1b3b4b,#142a37);padding:23px;border-radius:17px;border:1px solid #ffffff20}.balance-top{display:flex;justify-content:space-between;align-items:center;font-size:10px;letter-spacing:1.4px;color:#abc2c7;font-weight:800}.pill{background:#5dd3a51c;color:#a7f1d2;border-radius:30px;padding:6px 10px;letter-spacing:0;font-size:10px}.pill.done{background:#8ac3f01d;color:#b8dcfa}.big{font-size:clamp(35px,5vw,50px);letter-spacing:-2px;font-weight:850;margin:13px 0 3px;overflow-wrap:anywhere}.caption{font-size:12px;color:#acc0c5;margin:0 0 20px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;border-top:1px solid #ffffff18;padding-top:15px}.stats div{font-size:10px;color:#8da8b1}.stats strong{display:block;color:#edf5f4;font-size:13px;margin:5px 0 0}.track{height:5px;background:#ffffff1b;border-radius:20px;overflow:hidden;margin-top:17px}.fill{height:100%;width:0;background:var(--mint);transition:width .25s}.panel{background:#162d3a;border:1px solid #ffffff1c;border-radius:15px;padding:21px}.panelhead{display:flex;justify-content:space-between;align-items:end;margin-bottom:15px}.panelhead h2,.panel h2{font-size:19px;margin:7px 0 0}.count{font-size:10px;color:#809da6}.entry{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;border-top:1px solid #ffffff14;padding:12px 0}.entry:first-child{border-top:0}.ico{height:32px;width:32px;border-radius:10px;display:grid;place-items:center;font-size:16px}.ico.add{background:#65dcb51b;color:var(--mint)}.ico.pay{background:#8ac3f01c;color:var(--blue)}.entry strong{display:block;font-size:11px}.entry small{display:block;color:#829da5;font-size:10px;margin-top:4px}.entryamount{text-align:right}.entryamount strong.add{color:#9cebd0}.entryamount strong.pay{color:#9bc9f2}.entryamount small{font-size:9px}.person{display:flex;gap:10px;align-items:center;border-top:1px solid #ffffff12;padding:11px 0}.avatar{height:33px;width:33px;border-radius:10px;display:grid;place-items:center;background:#5dd3a51d;color:var(--mint);font-size:12px;font-weight:800}.avatar.blue{background:#8ac3f01d;color:var(--blue)}.personinfo{flex:1;min-width:0}.personinfo strong{display:block;font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.personinfo small{display:block;color:#829da5;font-size:9px;margin-top:3px}.due,.note{border-top:1px solid #ffffff12;padding-top:12px;margin-top:7px;color:#a5bbc1;font-size:10px;line-height:1.6}.due{display:flex;justify-content:space-between}.actions2{display:grid;gap:8px;margin-top:14px}.actionrow{width:100%;border:1px solid #ffffff1a;border-radius:9px;background:#0e202b;color:var(--text);padding:11px;text-align:left;display:flex;gap:10px;align-items:center}.actionrow:hover{border-color:#75e5c266}.actionrow span:nth-child(2){flex:1}.actionrow strong{display:block;font-size:10px}.actionrow small{display:block;color:#849ea6;font-size:9px;margin-top:3px}.hint{display:flex;gap:9px;border:1px solid #8ac3f025;background:#8ac3f00c;border-radius:10px;padding:12px;color:#b5d5eb;font-size:10px;line-height:1.55}.hint p{margin:4px 0 0;color:#8ca8b6}.dangerlink{border:0;background:none;padding:3px 0;color:#829aa2;text-align:left;font-size:10px}.dangerlink:hover{color:var(--red)}.formbox{margin-top:12px;border-top:1px solid #ffffff18;padding-top:13px}.formbox button{width:100%;margin-top:12px}.empty{text-align:center;padding:27px;color:#89a1aa;font-size:11px}.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;background:#d7f8ed;color:#11382f;padding:11px 16px;border-radius:30px;font-weight:800;font-size:11px;transition:.2s;z-index:10;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}@media(max-width:800px){.hero{grid-template-columns:1fr;gap:28px;max-width:620px;margin:auto}.hero h1{font-size:52px}.layout{grid-template-columns:1fr}.side{grid-template-columns:1fr 1fr}.hint,.dangerlink{grid-column:1/-1}.how{padding-top:65px}}@media(max-width:540px){.wrap{width:calc(100% - 28px)}main{padding-top:38px}.hero h1{font-size:43px;letter-spacing:-2px}.card{padding:20px 16px}.grid2{gap:8px}.steps{grid-template-columns:1fr}.how{padding:64px 0 36px}.how h2{font-size:23px}.footer{flex-wrap:wrap}.headrow{align-items:start;flex-direction:column}.actions{width:100%}.actions .btn{flex:1}.side{grid-template-columns:1fr}.big{font-size:39px}.panel{padding:18px 15px}}@media print{body{background:white;color:#1b2b33}.top,.actions,.side .actions2,.hint,.dangerlink,.how,.footer{display:none!important}.wrap{width:100%}.appview{padding:0}.layout{display:block}.balance,.panel{background:white;color:#182a31;box-shadow:none;border:1px solid #ccd7db;break-inside:avoid}.big,.stats strong,.entry strong,.entryamount strong,.personinfo strong{color:#182a31!important}.caption,.stats div,.entry small,.count,.personinfo small{color:#526a72!important}.col{margin-bottom:12px}}
+</style>
+</head>
+<body>
+<header class="top wrap"><a class="brand" href="/"><span class="mark">≋</span> tabwise</a><span class="tag">Simple · Shared · Clear</span></header>
+<main class="wrap">
+<section id="landing" class="hero">
+<div><div class="kicker">LESS CHASING. MORE CLARITY.</div><h1>Keep both sides<br><em>on the same page.</em></h1><p class="lede">A small shared record for money owed, payments made, and what is still left. Send one link. No account or app download.</p><div class="checks"><span>Both people see the same history</span><span>Partial payments stay clear</span><span>Works on a phone or computer</span></div><div class="usecase">For shop credit, freelance work, shared costs, and personal IOUs.</div></div>
+<section class="card"><div class="kicker">START A SHARED RECORD</div><h2>Create a tab</h2><p class="sub">Add the first amount, then share the link with the other person.</p>
+<form id="create">
+<label class="label" for="title">What is this for?</label><input class="field" id="title" maxlength="100" placeholder="e.g. Shop purchases, design work" required>
+<div class="grid2"><div><label class="label" for="receiver">Person receiving</label><input class="field" id="receiver" maxlength="40" value="You" required></div><div><label class="label" for="payer">Person paying</label><input class="field" id="payer" maxlength="40" value="Other person" required></div></div>
+<div class="grid2"><div><label class="label" for="amount">Starting amount</label><div class="moneyfield"><span id="symbol">KSh</span><input class="field" id="amount" type="number" min=".01" max="9999999999.99" step=".01" placeholder="0.00" required></div></div><div><label class="label" for="currency">Currency</label><select id="currency"><option value="KES">KES — Kenyan Shilling</option><option value="USD">USD — US Dollar</option><option value="EUR">EUR — Euro</option><option value="GBP">GBP — Pound Sterling</option><option value="UGX">UGX — Ugandan Shilling</option><option value="TZS">TZS — Tanzanian Shilling</option><option value="NGN">NGN — Nigerian Naira</option><option value="GHS">GHS — Ghanaian Cedi</option><option value="ZAR">ZAR — South African Rand</option><option value="INR">INR — Indian Rupee</option><option value="PHP">PHP — Philippine Peso</option><option value="CAD">CAD — Canadian Dollar</option><option value="AUD">AUD — Australian Dollar</option></select></div></div>
+<div class="grid2"><div><label class="label" for="due">Due date <span class="optional">optional</span></label><input class="field" id="due" type="date"></div><div><label class="label" for="memo">First note <span class="optional">optional</span></label><input class="field" id="memo" maxlength="120" placeholder="First item or service"></div></div>
+<button class="btn primary full" id="createbtn" type="submit">Create tab <span>→</span></button><p class="footnote">No sign-up. Your share link is the key to this record.</p><div id="createerr" class="err" role="alert" hidden></div>
+</form></section></section>
+<section id="app" class="appview" hidden>
+<div class="headrow"><div><div class="kicker">SHARED TAB</div><h1 id="tabtitle"></h1><p id="tabpeople"></p></div><div class="actions"><button class="btn secondary" id="share">↗ Share link</button><button class="btn quiet" id="print">Print / PDF</button></div></div>
+<div class="layout"><div class="col">
+<section class="balance"><div class="balance-top"><span>STILL TO BE PAID</span><span id="pill" class="pill">● Open</span></div><div id="outstanding" class="big">—</div><p id="caption" class="caption"></p><div class="stats"><div>Total added<strong id="added">—</strong></div><div>Payments recorded<strong id="paid">—</strong></div></div><div class="track"><div id="fill" class="fill"></div></div></section>
+<section class="panel"><div class="panelhead"><div><div class="kicker">THE FULL PICTURE</div><h2>Activity</h2></div><span id="count" class="count"></span></div><div id="entries"></div><div id="empty" class="empty" hidden>No activity yet. New amounts and payments will appear here.</div></section>
+</div>
+<aside class="col side">
+<section class="panel"><div class="kicker">BETWEEN YOU</div><h2>People</h2><div class="person"><div id="avatarA" class="avatar">Y</div><div class="personinfo"><strong id="receiverName"></strong><small>Receiving</small></div>←</div><div class="person"><div id="avatarB" class="avatar blue">O</div><div class="personinfo"><strong id="payerName"></strong><small>Paying</small></div>→</div><div id="dueview" class="due" hidden><span>Due date</span><strong id="dueLabel"></strong></div><div id="noteview" class="note" hidden></div></section>
+<section class="panel"><div class="kicker">KEEP IT UP TO DATE</div><h2>Add a record</h2><p class="sub">Both sides can add amounts and payments.</p><div class="actions2"><button class="actionrow" id="charge"><span class="ico add">＋</span><span><strong>Add amount</strong><small>Increase what is owed</small></span>→</button><button class="actionrow" id="payment"><span class="ico pay">↓</span><span><strong>Record payment</strong><small>Reduce what remains</small></span>→</button></div>
+<form id="entryform" class="formbox" hidden><div class="kicker" id="entrykicker">NEW RECORD</div><label class="label" for="entryamount">Amount</label><div class="moneyfield"><span id="entrysymbol">KSh</span><input class="field" id="entryamount" type="number" min=".01" step=".01" required></div><label class="label" for="entryby">Recorded by</label><select id="entryby"></select><label class="label" for="entrymemo">Note <span class="optional">optional</span></label><input class="field" id="entrymemo" maxlength="120" placeholder="What was this for?"><button class="btn primary" id="save" type="submit">Save record →</button><button class="btn quiet full" id="cancelentry" type="button">Cancel</button><div id="entryerr" class="err" hidden></div></form></section>
+<div class="hint"><span>ⓘ</span><div><strong>A shared record, not a payment service.</strong><p>Entries are self-reported by anyone with the link. Payments are not verified or transferred here.</p></div></div><button class="dangerlink" id="delete">Delete this tab</button>
+</aside></div><div id="apperr" class="err" hidden></div>
+</section>
+<section class="how" id="how"><div class="kicker">THAT'S THE WHOLE IDEA</div><h2>One link. One shared record.</h2><div class="steps"><article class="step"><b>01</b><h3>Start with the amount</h3><p>Describe what the tab is for and record the first amount.</p></article><article class="step"><b>02</b><h3>Send one link</h3><p>Share it through WhatsApp, email, SMS, or any messaging app.</p></article><article class="step"><b>03</b><h3>Keep it in sync</h3><p>Both people can see the same running balance and history.</p></article></div></section>
+</main>
+<footer class="footer wrap"><a class="brand" href="/"><span class="mark">≋</span> tabwise</a><span>A clearer record, for both sides.</span><span>Free to try · No account needed</span></footer>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script>
+"use strict";
+const URLBASE="https://lzmrvalonsxtapigtjcx.supabase.co";
+const KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imx6bXJ2YWxvbnN4dGFwaWd0amN4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzAxMTc5NzIsImV4cCI6MjA4NTY5Mzk3Mn0.0y2BgssaauLmyPehyOD8qzzybfYtoY52DJj56y443AQ";
+const $=id=>document.getElementById(id);
+let tabId=null,tab=null,records=[],kind="charge",refreshTimer=null,toastTimer=null;
+const symbols={KES:"KSh",UGX:"USh",TZS:"TSh",NGN:"₦",GHS:"₵",ZAR:"R",INR:"₹",PHP:"₱",USD:"$",EUR:"€",GBP:"£",CAD:"$",AUD:"$"};
+function headers(id){return {apikey:KEY,Authorization:"Bearer "+KEY,"x-sharetab-token":id,"Content-Type":"application/json"};}
+async function api(path,method="GET",body=null,id=tabId){
+ const opts={method,headers:headers(id)};if(body)opts.body=JSON.stringify(body);
+ const response=await fetch(URLBASE+"/rest/v1/"+path,opts),text=await response.text();let data=null;try{data=text?JSON.parse(text):null;}catch{data=text;}
+ if(!response.ok)throw new Error(data&&(data.message||data.details||data.hint)||("Request failed ("+response.status+")"));return data;
+}
+function uuid(){return crypto.randomUUID();}
+function money(n,c=tab?.currency||"KES"){try{return new Intl.NumberFormat(undefined,{style:"currency",currency:c,maximumFractionDigits:2}).format(Number(n||0));}catch{return c+" "+Number(n||0).toFixed(2);}}
+function date(v){if(!v)return "";const d=new Date(v);return Number.isNaN(d.getTime())?"":new Intl.DateTimeFormat(undefined,{day:"numeric",month:"short",year:"numeric"}).format(d);}
+function stamp(v){const d=new Date(v);return Number.isNaN(d.getTime())?"":new Intl.DateTimeFormat(undefined,{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"}).format(d);}
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function sum(){return records.reduce((a,r)=>{a[r.kind==="payment"?"paid":"added"]+=Number(r.amount)||0;return a;},{added:0,paid:0});}
+function err(id,msg){$(id).textContent=msg;$(id).hidden=false;}
+function clear(id){$(id).hidden=true;$(id).textContent="";}
+function toast(msg){$("toast").textContent=msg;$("toast").classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").classList.remove("show"),2600);}
+function link(){const u=new URL(location.href);u.hash="";u.search="?tab="+encodeURIComponent(tabId);return u.toString();}
+function showLanding(){ $("landing").hidden=false;$("app").hidden=true;$("how").hidden=false;if(refreshTimer)clearInterval(refreshTimer);tabId=null;tab=null;records=[];}
+function showApp(){ $("landing").hidden=true;$("app").hidden=false;$("how").hidden=true;}
+function initials(s){return String(s||"?").trim().split(/\s+/).slice(0,2).map(x=>x[0]||"").join("").toUpperCase()||"?";}
+async function load(){
+ const [tabs,rows]=await Promise.all([api("shared_tabs?id=eq."+encodeURIComponent(tabId)+"&select=*"),api("shared_tab_entries?tab_id=eq."+encodeURIComponent(tabId)+"&select=*&order=created_at.desc")]);
+ if(!tabs||!tabs.length)throw new Error("This tab was not found. Check that the link is complete, or ask for a fresh link.");
+ tab=tabs[0];records=rows||[];render();showApp();
+}
+function render(){
+ const t=sum(),left=Math.max(0,t.added-t.paid),done=left<.005,progress=t.added?Math.min(100,Math.round(t.paid/t.added*100)):0;
+ $("tabtitle").textContent=tab.title;$("tabpeople").textContent=tab.person_a+" · "+tab.person_b;
+ $("outstanding").textContent=money(left);$("caption").textContent=done?"Everything recorded here has been paid.":tab.person_b+" owes "+tab.person_a+".";
+ $("added").textContent=money(t.added);$("paid").textContent=money(t.paid);$("fill").style.width=progress+"%";
+ $("pill").textContent=done?"● Settled":"● Open";$("pill").className="pill"+(done?" done":"");
+ $("receiverName").textContent=tab.person_a;$("payerName").textContent=tab.person_b;$("avatarA").textContent=initials(tab.person_a);$("avatarB").textContent=initials(tab.person_b);
+ $("dueview").hidden=!tab.due_date;$("dueLabel").textContent=date(tab.due_date);$("noteview").hidden=!tab.note;$("noteview").textContent=tab.note||"";
+ $("count").textContent=records.length+" "+(records.length===1?"record":"records");$("payment").disabled=done;$("entrysymbol").textContent=symbols[tab.currency]||tab.currency;
+ $("entries").innerHTML="";$("empty").hidden=records.length>0;
+ records.forEach(r=>{const paid=r.kind==="payment",node=document.createElement("div");node.className="entry";
+ node.innerHTML='<div class="ico '+(paid?"pay":"add")+'">'+(paid?"↓":"+")+'</div><div><strong>'+(paid?"Payment recorded":"Amount added")+'</strong><small>'+esc(r.memo||(paid?"Payment":tab.title))+" · "+esc(r.recorded_by)+'</small></div><div class="entryamount"><strong class="'+(paid?"pay":"add")+'">'+(paid?"−":"+")+esc(money(r.amount))+'</strong><small>'+esc(stamp(r.created_at))+'</small></div>';$("entries").appendChild(node);});
+}
+async function create(e){
+ e.preventDefault();clear("createerr");
+ const title=$("title").value.trim(),a=$("receiver").value.trim(),b=$("payer").value.trim(),amount=Number($("amount").value),currency=$("currency").value,due=$("due").value||null,memo=$("memo").value.trim();
+ if(!title||!a||!b||!Number.isFinite(amount)||amount<=0){err("createerr","Add a title, both names, and a starting amount greater than zero.");return;}
+ if(a.toLowerCase()===b.toLowerCase()){err("createerr","Use two different names so both sides are clear.");return;}
+ const id=uuid(),button=$("createbtn");button.disabled=true;button.textContent="Creating…";
+ try{
+  await api("shared_tabs","POST",{id,title,currency,person_a:a,person_b:b,due_date:due,note:""},id);
+  try{await api("shared_tab_entries","POST",{tab_id:id,kind:"charge",amount,memo,recorded_by:a},id);}
+  catch(ex){await api("shared_tabs?id=eq."+id,"DELETE",null,id).catch(()=>{});throw ex;}
+  tabId=id;history.replaceState({},"",link());await load();toast("Your shared tab is ready. Share its link.");scrollTo({top:0,behavior:"smooth"});
+ }catch(ex){err("createerr","Could not create the tab. "+ex.message);}
+ finally{button.disabled=false;button.innerHTML="Create tab <span>→</span>";}
+}
+function openEntry(k){
+ kind=k;clear("entryerr");$("entrykicker").textContent=k==="payment"?"PAYMENT":"NEW AMOUNT";$("entryamount").value="";
+ $("entryamount").max=k==="payment"?String(Math.max(0,sum().added-sum().paid)):"9999999999.99";$("entrymemo").value="";
+ $("entryby").innerHTML='<option value="'+esc(tab.person_a)+'">'+esc(tab.person_a)+'</option><option value="'+esc(tab.person_b)+'">'+esc(tab.person_b)+'</option>';
+ $("entryform").hidden=false;$("entryamount").focus();
+}
+async function save(e){
+ e.preventDefault();clear("entryerr");const amount=Number($("entryamount").value),memo=$("entrymemo").value.trim(),by=$("entryby").value;
+ if(!Number.isFinite(amount)||amount<=0){err("entryerr","Enter an amount greater than zero.");return;}
+ if(kind==="payment"&&amount>sum().added-sum().paid+.004){err("entryerr","That is more than the remaining "+money(sum().added-sum().paid)+".");return;}
+ const button=$("save");button.disabled=true;button.textContent="Saving…";
+ try{await api("shared_tab_entries","POST",{tab_id:tabId,kind,amount,memo,recorded_by:by});$("entryform").hidden=true;await load();toast("Record saved.");}
+ catch(ex){err("entryerr","Could not save this record. "+ex.message);}
+ finally{button.disabled=false;button.textContent="Save record →";}
+}
+async function share(){
+ const url=link(),text="Here is our shared tab: "+tab.title+". Open this link to see the amount and payment history: "+url;
+ if(navigator.share){try{await navigator.share({title:tab.title+" — Tabwise",text,url});return;}catch(ex){if(ex.name==="AbortError")return;}}
+ try{await navigator.clipboard.writeText(url);toast("Share link copied. Send it to the other person.");}catch{prompt("Copy this share link",url);}
+}
+async function removeTab(){
+ if(!confirm("Delete this shared tab and all its entries? Anyone with the link will lose access. This cannot be undone."))return;
+ try{await api("shared_tabs?id=eq."+encodeURIComponent(tabId),"DELETE");history.replaceState({},"",location.pathname);showLanding();document.title="Tabwise — one clear record for both sides";toast("Tab deleted.");}
+ catch(ex){err("apperr","Could not delete this tab. "+ex.message);}
+}
+$("create").addEventListener("submit",create);
+$("currency").addEventListener("change",()=>$("symbol").textContent=symbols[$("currency").value]||$("currency").value);
+$("charge").addEventListener("click",()=>openEntry("charge"));$("payment").addEventListener("click",()=>openEntry("payment"));
+$("entryform").addEventListener("submit",save);$("cancelentry").addEventListener("click",()=>$("entryform").hidden=true);
+$("share").addEventListener("click",share);$("print").addEventListener("click",()=>print());$("delete").addEventListener("click",removeTab);
+async function start(){
+ const id=new URLSearchParams(location.search).get("tab");
+ if(!id){showLanding();return;}
+ if(!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id)){showLanding();err("createerr","This share link is incomplete. Ask the sender to copy it again.");return;}
+ tabId=id;
+ try{await load();refreshTimer=setInterval(()=>{if(!document.hidden)load().catch(()=>{});},20000);}
+ catch(ex){showLanding();err("createerr",ex.message);}
+}
+start();
+</script>
+</body></html>
