@@ -5,7 +5,6 @@ const iceServers = [{ urls: "stun:stun.l.google.com:19302" }];
 
 function App() {
   const [mode, setMode] = useState("start");
-  const [number, setNumber] = useState("");
   const [status, setStatus] = useState("Ready to connect");
   const [error, setError] = useState("");
   const [signal, setSignal] = useState("");
@@ -38,8 +37,14 @@ function App() {
   });
 
   const prepareConnection = async () => {
+    if (!window.isSecureContext) {
+      throw new Error("Letify needs a secure HTTPS page before the browser can grant microphone access.");
+    }
+    if (!navigator.onLine) {
+      throw new Error("Letify needs an internet connection on both devices. It does not provide offline or zero-data calls.");
+    }
     if (!navigator.mediaDevices?.getUserMedia || !window.RTCPeerConnection) {
-      throw new Error("This browser does not support voice calling. Open Letify over HTTPS in a supported browser.");
+      throw new Error("This browser does not expose the required microphone and WebRTC features. Try a supported browser over HTTPS.");
     }
     const stream = await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
     streamRef.current = stream;
@@ -155,7 +160,7 @@ function App() {
       <section className="hero">
         <div className="eyebrow"><span className="eyebrow-line" /> A NEW WAY TO CONNECT</div>
         <h1>Voice should bring<br /><span>people closer.</span></h1>
-        <p className="hero-copy">Letify is an experimental voice channel for direct phone-to-phone conversations. We're testing the connection itself first.</p>
+        <p className="hero-copy">Letify is an experimental, internet-powered voice connection between two devices. Exchange a temporary code to test the audio path; phone-number dialling is not available yet.</p>
       </section>
 
       <section className="call-card" aria-label="Letify calling prototype">
@@ -165,9 +170,7 @@ function App() {
         </div>
 
         {mode === "start" && <>
-          <label className="field-label" htmlFor="phone">Phone number <span>identity lookup not connected yet</span></label>
-          <div className="phone-field"><span className="phone-prefix">＋</span><input id="phone" type="tel" autoComplete="tel" placeholder="Enter a phone number" value={number} onChange={(e) => setNumber(e.target.value)} /></div>
-          <p className="hint">The number is not looked up or dialed yet. This test proves the voice path first; registered-user lookup and automatic ringing are the next build stage.</p>
+          <div className="step-note"><span className="step-number">i</span><div><strong>Two-device connection test</strong><p>Both phones need internet and microphone permission. Create a temporary connection code, then send it to the other person using a separate channel.</p></div></div>
           <button className="primary-button" onClick={startCall} disabled={busy}>{busy ? <><span className="spinner" /> Preparing…</> : <>Create call link <span>↗</span></>}</button>
           <div className="or-divider"><span /> OR <span /></div>
           <button className="secondary-button" onClick={() => { setMode("join"); setError(""); }}>I have a call code <span>→</span></button>
@@ -190,7 +193,7 @@ function App() {
         </>}
 
         {(mode === "active" || mode === "connecting") && <>
-          <div className="call-avatar"><span> L </span><div><strong>{number || "Letify contact"}</strong><p>{mode === "connecting" ? "Establishing voice connection…" : "Voice connection"}</p></div></div>
+          <div className="call-avatar"><span> L </span><div><strong>Peer device</strong><p>{mode === "connecting" ? "Establishing voice connection…" : "Voice connection active"}</p></div></div>
           <div className="call-controls"><button className={muted ? "round-control selected" : "round-control"} onClick={toggleMute} aria-label={muted ? "Unmute microphone" : "Mute microphone"}><span>{muted ? "×" : "♩"}</span><small>{muted ? "Unmute" : "Mute"}</small></button><button className="hangup-button" onClick={endCall} aria-label="End call">✕</button><span className="end-label">End call</span></div>
           <p className="hint">If the call does not connect, the networks may require a TURN relay. This prototype has no relay service configured.</p>
         </>}
